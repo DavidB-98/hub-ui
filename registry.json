@@ -1,0 +1,175 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hub-ui",
+  "homepage": "https://github.com/DavidB-98/hub-ui",
+  "items": [
+    {
+      "name": "hub",
+      "type": "registry:item",
+      "title": "Hub — pacote completo",
+      "description": "Tema, fonte, formatação pt-BR, navegação e o documento do padrão visual do Hub.",
+      "registryDependencies": [
+        "DavidB-98/hub-ui/tema",
+        "DavidB-98/hub-ui/fonte",
+        "DavidB-98/hub-ui/formatacao",
+        "DavidB-98/hub-ui/navegacao",
+        "DavidB-98/hub-ui/design-system"
+      ],
+      "docs": "Falta ligar no app/layout.tsx: importe { fonteHub } de @/lib/fonte e { AppShell } de @/components/app-shell; use <html lang=\"pt-BR\" className={`${fonteHub.variable} h-full antialiased`}>, <body className=\"flex min-h-dvh\"> e envolva {children} com <AppShell>. Defina themeColor: \"#f2f3f1\" no viewport e edite lib/modulos.ts (NOME_APP e telas)."
+    },
+    {
+      "name": "tema",
+      "type": "registry:theme",
+      "title": "Tema Canteiro na serra",
+      "description": "Paleta concreto/grafite/cimento, primária mata, ferrugem para pendências; utilitário valor e regras base de acessibilidade.",
+      "cssVars": {
+        "theme": {
+          "color-pendente": "var(--pendente)",
+          "color-pendente-fundo": "var(--pendente-fundo)"
+        },
+        "light": {
+          "concreto": "#f2f3f1",
+          "grafite": "#1c2220",
+          "cimento": "#59625f",
+          "mata": "#1f5a46",
+          "mata-clara": "#e3ede8",
+          "ferrugem": "#9e4419",
+          "ferrugem-clara": "#f7e9e1",
+          "erro": "#b3261e",
+          "background": "var(--concreto)",
+          "foreground": "var(--grafite)",
+          "card": "#ffffff",
+          "card-foreground": "var(--grafite)",
+          "popover": "#ffffff",
+          "popover-foreground": "var(--grafite)",
+          "primary": "var(--mata)",
+          "primary-foreground": "#ffffff",
+          "secondary": "#e8ebe9",
+          "secondary-foreground": "var(--grafite)",
+          "muted": "#e8ebe9",
+          "muted-foreground": "var(--cimento)",
+          "accent": "var(--mata-clara)",
+          "accent-foreground": "var(--mata)",
+          "destructive": "var(--erro)",
+          "pendente": "var(--ferrugem)",
+          "pendente-fundo": "var(--ferrugem-clara)",
+          "border": "#d3d8d5",
+          "input": "#7e8783",
+          "ring": "var(--mata)",
+          "chart-1": "var(--mata)",
+          "chart-2": "#4f8a72",
+          "chart-3": "#8fb5a5",
+          "chart-4": "var(--cimento)",
+          "chart-5": "var(--ferrugem)",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "var(--grafite)",
+          "sidebar-primary": "var(--mata)",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "var(--mata-clara)",
+          "sidebar-accent-foreground": "var(--mata)",
+          "sidebar-border": "#d3d8d5",
+          "sidebar-ring": "var(--mata)",
+          "radius": "0.625rem"
+        }
+      },
+      "css": {
+        "@utility valor": {
+          "font-stretch": "72%",
+          "font-weight": "700",
+          "font-variant-numeric": "tabular-nums",
+          "letter-spacing": "-0.01em",
+          "line-height": "1.05"
+        },
+        "@layer base": {
+          "html": {
+            "color-scheme": "light",
+            "scroll-padding-bottom": "calc(4rem + env(safe-area-inset-bottom))",
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          "a, button, input, select, textarea, label": {
+            "touch-action": "manipulation"
+          },
+          "h1, h2, h3": {
+            "text-wrap": "balance"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            "animation-duration": "0.01ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.01ms !important",
+            "scroll-behavior": "auto !important"
+          }
+        }
+      }
+    },
+    {
+      "name": "fonte",
+      "type": "registry:lib",
+      "title": "Fonte Archivo",
+      "description": "Archivo com eixo de largura (next/font/google), ligada a font-sans e font-heading.",
+      "files": [
+        {
+          "path": "registry/hub/lib/fonte.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-archivo), ui-sans-serif, system-ui, sans-serif",
+          "font-heading": "var(--font-archivo), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+        }
+      },
+      "docs": "Aplique no <html>: className={fonteHub.variable} (import { fonteHub } from \"@/lib/fonte\")."
+    },
+    {
+      "name": "formatacao",
+      "type": "registry:lib",
+      "title": "Formatação pt-BR",
+      "description": "formatBRL, parseBRL, formatData (dd/mm/aaaa sem deslocar fuso), formatMes e hojeISO (fuso de São Paulo).",
+      "files": [
+        {
+          "path": "registry/hub/lib/format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "navegacao",
+      "type": "registry:block",
+      "title": "Navegação e estrutura",
+      "description": "AppShell com link de pular, barra lateral no desktop e barra inferior no celular, a partir de lib/modulos.ts.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hub/components/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/hub/components/app-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/hub/lib/modulos.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Edite lib/modulos.ts com o nome do app (NOME_APP) e as telas de cada módulo."
+    },
+    {
+      "name": "design-system",
+      "type": "registry:file",
+      "title": "Documento do padrão visual",
+      "description": "design-system/MASTER.md: princípios, paleta com contraste medido, tipografia, componentes e o que evitar.",
+      "files": [
+        {
+          "path": "registry/hub/design-system/MASTER.md",
+          "type": "registry:file",
+          "target": "design-system/MASTER.md"
+        }
+      ]
+    }
+  ]
+}
