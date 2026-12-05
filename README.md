@@ -9,8 +9,11 @@ fonte Archivo. Detalhes em [`registry/hub/design-system/MASTER.md`](registry/hub
 Pré-requisito: app Next.js (App Router, Tailwind v4) com shadcn inicializado (`npx shadcn@latest init`).
 
 ```bash
-npx shadcn@latest add DavidB-98/hub-ui/hub
+npx shadcn@latest add DavidB-98/hub-ui/hub --overwrite
 ```
+
+`--overwrite` é necessário para o tema substituir as cores padrão do shadcn no `globals.css`
+(sem ele, a CLI só acrescenta variáveis novas e mantém as antigas).
 
 Depois, no `app/layout.tsx`:
 
